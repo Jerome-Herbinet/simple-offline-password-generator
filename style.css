@@ -417,6 +417,21 @@ footer {
     color: var(--text-muted);
 }
 
+footer .about {
+    margin-top: 6px;
+}
+
+footer a {
+    color: var(--text-muted);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--text-muted);
+}
+
+footer a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
 @media (max-width: 480px) {
     .container {
         padding: 20px;
