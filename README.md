@@ -24,7 +24,7 @@ with a modern, friendly UI instead of the terminal.
 - Diversity guarantee for enabled character classes
 - Estimated crack time based on the Hive Systems table, with matching colors and a severity scale
 - Cryptographically secure randomness (`random_int`)
-- No data leaves the browser — the generation happens server-side but nothing is stored
+- Passwords are generated server-side and never stored (no database, no logs of generated passwords)
 
 ## Usage
 
