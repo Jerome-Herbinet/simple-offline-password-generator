@@ -67,13 +67,46 @@ function loadPreferences() {
     });
 }
 
+// --- Reset aux valeurs par défaut ---
+// Comme dans la version bash : le reset n'est proposé que lorsque la
+// valeur courante diffère du défaut, et le libellé affiche la cible.
+
+function updateResetButtons() {
+    document.querySelectorAll('.btn-reset').forEach(function (btn) {
+        var input = document.getElementById(btn.dataset.target);
+        if (!input) return;
+        btn.hidden = input.value === btn.dataset.default;
+    });
+}
+
+function initResetButtons() {
+    document.querySelectorAll('.btn-reset').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var input = document.getElementById(btn.dataset.target);
+            if (!input) return;
+            input.value = btn.dataset.default;
+            // Déclenche la sauvegarde des préférences et la mise à jour
+            // de la visibilité des boutons via les listeners du formulaire.
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+    });
+}
+
 document.addEventListener('DOMContentLoaded', function () {
     loadPreferences();
+    initResetButtons();
+    updateResetButtons();
 
     var form = document.querySelector('.config-form');
     if (form) {
-        form.addEventListener('input', savePreferences);
-        form.addEventListener('change', savePreferences);
+        form.addEventListener('input', function () {
+            savePreferences();
+            updateResetButtons();
+        });
+        form.addEventListener('change', function () {
+            savePreferences();
+            updateResetButtons();
+        });
         form.addEventListener('submit', savePreferences);
     }
 });

@@ -200,6 +200,34 @@ h1 {
     font-family: 'SF Mono', 'Cascadia Code', 'Fira Code', monospace;
 }
 
+.input-with-reset {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.input-with-reset input {
+    flex: 1;
+    min-width: 0;
+}
+
+.btn-reset {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.15s, border-color 0.15s;
+}
+
+.btn-reset:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
 .charset-fieldset {
     border: none;
     display: flex;

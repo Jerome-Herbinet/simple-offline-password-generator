@@ -75,6 +75,7 @@ const TRANSLATIONS = [
         'footer' => '100% offline · No data leaves your browser',
         'theme_to_light' => 'Light',
         'theme_to_dark' => 'Dark',
+        'reset_to' => 'Reset to %s',
         'lang_label' => 'Language',
     ],
     'fr' => [
@@ -115,6 +116,7 @@ const TRANSLATIONS = [
         'footer' => '100% hors ligne · Aucune donnée ne quitte votre navigateur',
         'theme_to_light' => 'Clair',
         'theme_to_dark' => 'Sombre',
+        'reset_to' => 'Réinitialiser à %s',
         'lang_label' => 'Langue',
     ],
     'it' => [
@@ -155,6 +157,7 @@ const TRANSLATIONS = [
         'footer' => '100% offline · Nessun dato lascia il tuo browser',
         'theme_to_light' => 'Chiaro',
         'theme_to_dark' => 'Scuro',
+        'reset_to' => 'Reset a %s',
         'lang_label' => 'Lingua',
     ],
     'de' => [
@@ -195,6 +198,7 @@ const TRANSLATIONS = [
         'footer' => '100% offline · Keine Daten verlassen Ihren Browser',
         'theme_to_light' => 'Hell',
         'theme_to_dark' => 'Dunkel',
+        'reset_to' => 'Auf %s zurücksetzen',
         'lang_label' => 'Sprache',
     ],
     'es' => [
@@ -235,6 +239,7 @@ const TRANSLATIONS = [
         'footer' => '100% offline · Ningún dato sale de su navegador',
         'theme_to_light' => 'Claro',
         'theme_to_dark' => 'Oscuro',
+        'reset_to' => 'Restablecer a %s',
         'lang_label' => 'Idioma',
     ],
     'pt' => [
@@ -275,6 +280,7 @@ const TRANSLATIONS = [
         'footer' => '100% offline · Nenhum dado sai do seu navegador',
         'theme_to_light' => 'Claro',
         'theme_to_dark' => 'Escuro',
+        'reset_to' => 'Redefinir para %s',
         'lang_label' => 'Idioma',
     ],
 ];
@@ -454,7 +460,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($t['title']) ?></title>
-    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="style.css?v=3">
     <script>
         // Applique le thème sauvegardé avant le rendu pour éviter un flash.
         // Thème sombre par défaut.
@@ -494,13 +500,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <form method="POST" class="config-form">
             <div class="form-group">
                 <label for="length"><?= htmlspecialchars($t['length_label']) ?></label>
-                <input type="number" id="length" name="length" value="<?= htmlspecialchars((string)$length) ?>" min="1" max="128" required>
+                <div class="input-with-reset">
+                    <input type="number" id="length" name="length" value="<?= htmlspecialchars((string)$length) ?>" min="1" max="128" required>
+                    <button type="button" class="btn-reset" data-target="length" data-default="<?= DEFAULT_LENGTH ?>" hidden><?= htmlspecialchars(sprintf($t['reset_to'], (string) DEFAULT_LENGTH)) ?></button>
+                </div>
                 <small><?= htmlspecialchars($t['length_help']) ?></small>
             </div>
 
             <div class="form-group">
                 <label for="special"><?= htmlspecialchars($t['special_label']) ?></label>
-                <input type="text" id="special" name="special" value="<?= htmlspecialchars($special) ?>">
+                <div class="input-with-reset">
+                    <input type="text" id="special" name="special" value="<?= htmlspecialchars($special) ?>">
+                    <button type="button" class="btn-reset" data-target="special" data-default="<?= htmlspecialchars(DEFAULT_SPECIAL) ?>" hidden><?= htmlspecialchars(sprintf($t['reset_to'], DEFAULT_SPECIAL)) ?></button>
+                </div>
                 <small><?= htmlspecialchars($t['special_help']) ?></small>
             </div>
 
@@ -559,6 +571,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </footer>
     </div>
 
-    <script src="script.js?v=2"></script>
+    <script src="script.js?v=3"></script>
 </body>
 </html>

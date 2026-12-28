@@ -11,6 +11,8 @@ with a modern, friendly UI instead of the terminal.
 - Configurable password length (16 characters by default)
 - Lowercase, uppercase, digits, and configurable special characters
 - Toggleable character classes (checkboxes)
+- Conditional reset to the default length and special characters, with the
+  target value shown in the button label (as in the bash version)
 - One-click copy to clipboard
 - Dark theme by default, with a light/dark toggle (saved in local storage)
 - Your length, special-character and character-class preferences persist across
