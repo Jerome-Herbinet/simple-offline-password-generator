@@ -30,45 +30,83 @@ function toggleTheme() {
 
 // --- Préférences du formulaire ---
 
+// NB : form.elements.length est masqué par la propriété length de
+// HTMLCollection (ça retourne un nombre). namedItem() force l'accès
+// au champ nommé, pour length comme pour les autres.
 function savePreferences() {
     var form = document.querySelector('.config-form');
     if (!form) return;
-    storageSet('length', form.elements.length.value);
-    storageSet('special', form.elements.special.value);
-    storageSet('lower', form.elements.lower.checked ? '1' : '0');
-    storageSet('upper', form.elements.upper.checked ? '1' : '0');
-    storageSet('digits', form.elements.digits.checked ? '1' : '0');
+    var fields = form.elements;
+    storageSet('length', fields.namedItem('length').value);
+    storageSet('special', fields.namedItem('special').value);
+    storageSet('lower', fields.namedItem('lower').checked ? '1' : '0');
+    storageSet('upper', fields.namedItem('upper').checked ? '1' : '0');
+    storageSet('digits', fields.namedItem('digits').checked ? '1' : '0');
 }
 
 function loadPreferences() {
     var form = document.querySelector('.config-form');
     if (!form) return;
+    var fields = form.elements;
 
     var length = storageGet('length');
-    if (length !== null && length !== '') {
-        form.elements.length.value = length;
+    if (length !== null && /^\d+$/.test(length)) {
+        fields.namedItem('length').value = length;
     }
 
     var special = storageGet('special');
     if (special !== null) {
-        form.elements.special.value = special;
+        fields.namedItem('special').value = special;
     }
 
     ['lower', 'upper', 'digits'].forEach(function (name) {
         var value = storageGet(name);
         if (value !== null) {
-            form.elements[name].checked = value === '1';
+            fields.namedItem(name).checked = value === '1';
         }
+    });
+}
+
+// --- Reset aux valeurs par défaut ---
+// Comme dans la version bash : le reset n'est proposé que lorsque la
+// valeur courante diffère du défaut, et le libellé affiche la cible.
+
+function updateResetButtons() {
+    document.querySelectorAll('.btn-reset').forEach(function (btn) {
+        var input = document.getElementById(btn.dataset.target);
+        if (!input) return;
+        btn.hidden = input.value === btn.dataset.default;
+    });
+}
+
+function initResetButtons() {
+    document.querySelectorAll('.btn-reset').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var input = document.getElementById(btn.dataset.target);
+            if (!input) return;
+            input.value = btn.dataset.default;
+            // Déclenche la sauvegarde des préférences et la mise à jour
+            // de la visibilité des boutons via les listeners du formulaire.
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+        });
     });
 }
 
 document.addEventListener('DOMContentLoaded', function () {
     loadPreferences();
+    initResetButtons();
+    updateResetButtons();
 
     var form = document.querySelector('.config-form');
     if (form) {
-        form.addEventListener('input', savePreferences);
-        form.addEventListener('change', savePreferences);
+        form.addEventListener('input', function () {
+            savePreferences();
+            updateResetButtons();
+        });
+        form.addEventListener('change', function () {
+            savePreferences();
+            updateResetButtons();
+        });
         form.addEventListener('submit', savePreferences);
     }
 });
