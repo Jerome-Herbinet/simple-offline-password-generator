@@ -1,6 +1,8 @@
 /* simple-php-password-generator — Styles */
 
-:root {
+/* --- Thème clair --- */
+:root,
+:root[data-theme="light"] {
     --bg: #f5f5f7;
     --card: #ffffff;
     --text: #1d1d1f;
@@ -11,12 +13,40 @@
     --radius: 12px;
     --radius-sm: 8px;
 
-    --color-instant: #af52de;
-    --color-red: #ff3b30;
-    --color-orange: #ff9500;
-    --color-green: #34c759;
+    --color-instant: #8e44ad;
+    --color-red: #d70015;
+    --color-orange: #b25000;
+    --color-green: #1e7e34;
 
+    --scale-inactive-opacity: 0.55;
     --shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
+    --error-bg: #fff0f0;
+    --error-border: #ffcdd2;
+    --focus-ring: rgba(0, 113, 227, 0.15);
+}
+
+/* --- Thème sombre (défaut) --- */
+:root[data-theme="dark"] {
+    --bg: #1d1d1f;
+    --card: #2c2c2e;
+    --text: #f5f5f7;
+    --text-muted: #a1a1a6;
+    --accent: #0a84ff;
+    --accent-hover: #409cff;
+    --border: #48484a;
+    --radius: 12px;
+    --radius-sm: 8px;
+
+    --color-instant: #bf5af2;
+    --color-red: #ff453a;
+    --color-orange: #ff9f0a;
+    --color-green: #30d158;
+
+    --scale-inactive-opacity: 0.6;
+    --shadow: 0 2px 16px rgba(0, 0, 0, 0.4);
+    --error-bg: #3a1d1d;
+    --error-border: #5c2626;
+    --focus-ring: rgba(10, 132, 255, 0.25);
 }
 
 * {
@@ -35,6 +65,7 @@ body {
     align-items: center;
     justify-content: center;
     padding: 20px;
+    transition: background 0.2s, color 0.2s;
 }
 
 .container {
@@ -44,6 +75,7 @@ body {
     border-radius: var(--radius);
     box-shadow: var(--shadow);
     padding: 32px;
+    transition: background 0.2s;
 }
 
 header {
@@ -62,8 +94,12 @@ h1 {
     font-size: 0.9rem;
 }
 
-.lang-switch {
+.header-controls {
     margin-top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
     font-size: 0.85rem;
     color: var(--text-muted);
 }
@@ -77,6 +113,48 @@ h1 {
     color: var(--text);
     cursor: pointer;
     font-size: 0.85rem;
+}
+
+.btn-theme {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 4px 10px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+}
+
+.btn-theme:hover {
+    color: var(--text);
+    border-color: var(--text-muted);
+}
+
+.btn-theme svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+/* Le bouton propose l'action inverse du thème courant :
+   en sombre, on voit soleil + « Light » ; en clair, lune + « Dark ». */
+.icon-moon,
+.label-to-dark {
+    display: none;
+}
+
+:root[data-theme="light"] .icon-sun,
+:root[data-theme="light"] .label-to-light {
+    display: none;
+}
+
+:root[data-theme="light"] .icon-moon,
+:root[data-theme="light"] .label-to-dark {
+    display: inline;
 }
 
 .config-form {
@@ -102,13 +180,15 @@ h1 {
     border-radius: var(--radius-sm);
     font-size: 1rem;
     font-family: inherit;
+    background: var(--card);
+    color: var(--text);
     transition: border-color 0.15s, box-shadow 0.15s;
 }
 
 .form-group input:focus {
     outline: none;
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.15);
+    box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
 .form-group small {
@@ -144,17 +224,17 @@ h1 {
 }
 
 .error {
-    background: #fff0f0;
+    background: var(--error-bg);
     color: var(--color-red);
     padding: 10px 14px;
     border-radius: var(--radius-sm);
     font-size: 0.9rem;
-    border: 1px solid #ffcdd2;
+    border: 1px solid var(--error-border);
 }
 
 .btn-primary {
     background: var(--accent);
-    color: white;
+    color: #ffffff;
     border: none;
     padding: 12px 24px;
     border-radius: var(--radius-sm);
@@ -208,7 +288,7 @@ h1 {
 
 .btn-copy {
     background: var(--accent);
-    color: white;
+    color: #ffffff;
     border: none;
     padding: 8px 16px;
     border-radius: var(--radius-sm);
@@ -265,13 +345,13 @@ h1 {
 }
 
 .scale-item {
-    opacity: 0.35;
+    opacity: var(--scale-inactive-opacity);
     transition: opacity 0.15s;
 }
 
 .scale-item.active {
     opacity: 1;
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .scale-item.instant { color: var(--color-instant); }
@@ -299,7 +379,7 @@ h1 {
 
 .btn-secondary:hover {
     background: var(--accent);
-    color: white;
+    color: #ffffff;
 }
 
 footer {

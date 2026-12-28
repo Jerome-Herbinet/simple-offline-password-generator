@@ -73,6 +73,8 @@ const TRANSLATIONS = [
         'error_length' => 'Error: password length must be a positive integer.',
         'error_charset' => 'Error: at least one character class must be selected.',
         'footer' => '100% offline · No data leaves your browser',
+        'theme_to_light' => 'Light',
+        'theme_to_dark' => 'Dark',
         'lang_label' => 'Language',
     ],
     'fr' => [
@@ -111,6 +113,8 @@ const TRANSLATIONS = [
         'error_length' => 'Erreur : la longueur doit être un entier positif.',
         'error_charset' => 'Erreur : au moins une classe de caractères doit être sélectionnée.',
         'footer' => '100% hors ligne · Aucune donnée ne quitte votre navigateur',
+        'theme_to_light' => 'Clair',
+        'theme_to_dark' => 'Sombre',
         'lang_label' => 'Langue',
     ],
     'it' => [
@@ -149,6 +153,8 @@ const TRANSLATIONS = [
         'error_length' => 'Errore: la lunghezza deve essere un numero intero positivo.',
         'error_charset' => 'Errore: almeno una classe di caratteri deve essere selezionata.',
         'footer' => '100% offline · Nessun dato lascia il tuo browser',
+        'theme_to_light' => 'Chiaro',
+        'theme_to_dark' => 'Scuro',
         'lang_label' => 'Lingua',
     ],
     'de' => [
@@ -187,6 +193,8 @@ const TRANSLATIONS = [
         'error_length' => 'Fehler: Die Passwortlänge muss eine positive ganze Zahl sein.',
         'error_charset' => 'Fehler: Mindestens eine Zeichenklasse muss ausgewählt sein.',
         'footer' => '100% offline · Keine Daten verlassen Ihren Browser',
+        'theme_to_light' => 'Hell',
+        'theme_to_dark' => 'Dunkel',
         'lang_label' => 'Sprache',
     ],
     'es' => [
@@ -225,6 +233,8 @@ const TRANSLATIONS = [
         'error_length' => 'Error: la longitud debe ser un número entero positivo.',
         'error_charset' => 'Error: al menos una clase de caracteres debe estar seleccionada.',
         'footer' => '100% offline · Ningún dato sale de su navegador',
+        'theme_to_light' => 'Claro',
+        'theme_to_dark' => 'Oscuro',
         'lang_label' => 'Idioma',
     ],
     'pt' => [
@@ -263,6 +273,8 @@ const TRANSLATIONS = [
         'error_length' => 'Erro: o comprimento deve ser um número inteiro positivo.',
         'error_charset' => 'Erro: pelo menos uma classe de caracteres deve ser selecionada.',
         'footer' => '100% offline · Nenhum dado sai do seu navegador',
+        'theme_to_light' => 'Claro',
+        'theme_to_dark' => 'Escuro',
         'lang_label' => 'Idioma',
     ],
 ];
@@ -437,25 +449,45 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 <!DOCTYPE html>
-<html lang="<?= htmlspecialchars($lang) ?>">
+<html lang="<?= htmlspecialchars($lang) ?>" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($t['title']) ?></title>
     <link rel="stylesheet" href="style.css">
+    <script>
+        // Applique le thème sauvegardé avant le rendu pour éviter un flash.
+        // Thème sombre par défaut.
+        (function () {
+            var theme = 'dark';
+            try {
+                theme = localStorage.getItem('pwgen:theme') || 'dark';
+            } catch (e) {}
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
 </head>
 <body>
     <div class="container">
         <header>
             <h1><?= htmlspecialchars($t['title']) ?></h1>
             <p class="subtitle"><?= htmlspecialchars($t['subtitle']) ?></p>
-            <div class="lang-switch">
-                <label for="lang"><?= htmlspecialchars($t['lang_label']) ?>:</label>
-                <select id="lang" onchange="location.href='?lang=' + this.value">
-                    <?php foreach (TRANSLATIONS as $code => $_): ?>
-                    <option value="<?= $code ?>" <?= $code === $lang ? 'selected' : '' ?>><?= strtoupper($code) ?></option>
-                    <?php endforeach; ?>
-                </select>
+            <div class="header-controls">
+                <div class="lang-switch">
+                    <label for="lang"><?= htmlspecialchars($t['lang_label']) ?>:</label>
+                    <select id="lang" onchange="location.href='?lang=' + this.value">
+                        <?php foreach (TRANSLATIONS as $code => $_): ?>
+                        <option value="<?= $code ?>" <?= $code === $lang ? 'selected' : '' ?>><?= strtoupper($code) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+                <button type="button" class="btn-theme" id="theme-toggle" onclick="toggleTheme()"
+                    title="<?= htmlspecialchars($t['theme_to_light'] . ' / ' . $t['theme_to_dark']) ?>">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <span class="label-to-light"><?= htmlspecialchars($t['theme_to_light']) ?></span>
+                    <span class="label-to-dark"><?= htmlspecialchars($t['theme_to_dark']) ?></span>
+                </button>
             </div>
         </header>
 
