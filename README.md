@@ -12,6 +12,10 @@ with a modern, friendly UI instead of the terminal.
 - Lowercase, uppercase, digits, and configurable special characters
 - Toggleable character classes (checkboxes)
 - One-click copy to clipboard
+- Dark theme by default, with a light/dark toggle (saved in local storage)
+- Your length, special-character and character-class preferences persist across
+  tabs and browser restarts via local storage (no cookie). Generated passwords
+  are never stored.
 - Sober, colorful status messages
 - Generate another password and reuse previous settings
 - Multilingual interface (en, fr, it, de, es, pt) with automatic browser detection
