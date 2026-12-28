@@ -94,6 +94,26 @@ h1 {
     font-size: 0.9rem;
 }
 
+.oss-badge {
+    margin-top: 10px;
+}
+
+.oss-badge a {
+    display: inline-block;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px 12px;
+    text-decoration: none;
+    transition: color 0.15s, border-color 0.15s;
+}
+
+.oss-badge a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
 .header-controls {
     margin-top: 12px;
     display: flex;

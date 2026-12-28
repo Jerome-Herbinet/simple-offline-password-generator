@@ -460,7 +460,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($t['title']) ?></title>
-    <link rel="stylesheet" href="style.css?v=5">
+    <link rel="stylesheet" href="style.css?v=6">
     <script>
         // Applique le thème sauvegardé avant le rendu pour éviter un flash.
         // Thème sombre par défaut.
@@ -478,6 +478,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <header>
             <h1><?= htmlspecialchars($t['title']) ?></h1>
             <p class="subtitle"><?= htmlspecialchars($t['subtitle']) ?></p>
+            <p class="oss-badge"><a href="https://github.com/Jerome-Herbinet/simple-offline-php-password-generator">Open Source · GPL-3.0-or-later</a></p>
             <div class="header-controls">
                 <div class="lang-switch">
                     <label for="lang"><?= htmlspecialchars($t['lang_label']) ?>:</label>
@@ -560,7 +561,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <footer>
             <p><?= htmlspecialchars($t['footer']) ?></p>
             <p class="about">
-                <a href="https://github.com/Jerome-Herbinet/simple-offline-php-password-generator">v1.0.0</a>
+                <a href="https://github.com/Jerome-Herbinet/simple-offline-php-password-generator">GitHub</a>
+                · v1.0.0
                 · <?= htmlspecialchars($t['about_origin']) ?>
                 <a href="https://github.com/Jerome-Herbinet/simple-linux-offline-password-generator">simple-linux-offline-password-generator</a>
                 · GPL-3.0-or-later
