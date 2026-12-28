@@ -77,10 +77,9 @@ Clipboard API, with a fallback to `document.execCommand('copy')` for older brows
 - PHP 8.0 or later
 - A web server (or `php -S` for local development)
 
-## Development
+## About
 
-This project was developed with assistance from **Mistral Code**.
-
-## License
-
-This project is licensed under the **GNU General Public License v3.0 or later** (`GPL-3.0-or-later`). See [LICENSE](LICENSE).
+- **Version**: 1.0.0
+- **Origin**: web port of [simple-linux-offline-password-generator](https://github.com/Jerome-Herbinet/simple-linux-offline-password-generator) (Bash, GNU/Linux)
+- **License**: [GPL-3.0-or-later](LICENSE) — GNU General Public License v3.0 or later
+- **Development**: with assistance from **Mistral Code**.
