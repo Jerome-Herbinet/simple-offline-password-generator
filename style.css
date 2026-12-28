@@ -387,29 +387,6 @@ h1 {
 .scale-item.orange { color: var(--color-orange); }
 .scale-item.green { color: var(--color-green); }
 
-/* --- Autre --- */
-
-.another-form {
-    margin-top: 20px;
-}
-
-.btn-secondary {
-    background: transparent;
-    color: var(--accent);
-    border: 1px solid var(--accent);
-    padding: 10px 20px;
-    border-radius: var(--radius-sm);
-    font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.15s, color 0.15s;
-}
-
-.btn-secondary:hover {
-    background: var(--accent);
-    color: #ffffff;
-}
-
 footer {
     margin-top: 28px;
     text-align: center;
