@@ -1,0 +1,80 @@
+# Simple PHP offline password generator
+
+Offline password generator for the web, written in PHP.
+Simple, fast, and based on the KISS principle.
+
+A web port of [simple-linux-offline-password-generator](https://github.com/Jerome-Herbinet/simple-linux-offline-password-generator),
+with a modern, friendly UI instead of the terminal.
+
+## Features
+
+- Configurable password length (16 characters by default)
+- Lowercase, uppercase, digits, and configurable special characters
+- Toggleable character classes (checkboxes)
+- One-click copy to clipboard
+- Sober, colorful status messages
+- Generate another password and reuse previous settings
+- Multilingual interface (en, fr, it, de, es, pt) with automatic browser detection
+- Diversity guarantee for enabled character classes
+- Estimated crack time based on the Hive Systems table, with matching colors and a severity scale
+- Cryptographically secure randomness (`random_int`)
+- No data leaves the browser — the generation happens server-side but nothing is stored
+
+## Usage
+
+```bash
+php -S localhost:8000
+```
+
+Then open <http://localhost:8000> in your browser.
+
+Or deploy on any PHP-enabled web server (PHP 8.0+).
+
+## Languages
+
+The interface auto-detects the browser language (`Accept-Language` header).
+Supported languages:
+
+- English (`en`)
+- French (`fr`)
+- Italian (`it`)
+- German (`de`)
+- Spanish (`es`)
+- Portuguese (`pt`)
+
+You can also force a language with a query parameter:
+
+```
+http://localhost:8000/?lang=fr
+```
+
+## Robustness estimate
+
+The diversity guarantee includes lowercase, uppercase, digits, and symbols when enabled, provided the length is long enough; otherwise, it is skipped.
+
+The crack-time indicator uses the Hive Systems table (12× RTX 5090, bcrypt cost 10). Large values use scientific notation, for example `94 × 10¹⁵ years`. Lengths above 18 use the row-18 estimate prefixed by `>`.
+
+Colors match the table:
+
+- Purple: instantaneous
+- Red: less than 2 years
+- Orange: 2 years to less than 5 billion years
+- Green: 5 billion years or more
+
+## Copying the password
+
+The password can be copied to the clipboard with one click using the browser's
+Clipboard API, with a fallback to `document.execCommand('copy')` for older browsers.
+
+## Prerequisites
+
+- PHP 8.0 or later
+- A web server (or `php -S` for local development)
+
+## Development
+
+This project was developed with assistance from **Mistral Code**.
+
+## License
+
+This project is licensed under the **GNU General Public License v3.0 or later** (`GPL-3.0-or-later`). See [LICENSE](LICENSE).
