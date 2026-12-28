@@ -19,7 +19,7 @@ with a modern, friendly UI instead of the terminal.
   tabs and browser restarts via local storage (no cookie). Generated passwords
   are never stored.
 - Sober, colorful status messages
-- Generate another password and reuse previous settings
+- Generate another password anytime by clicking Generate again — settings are reused
 - Multilingual interface (en, fr, it, de, es, pt) with automatic browser detection
 - Diversity guarantee for enabled character classes
 - Estimated crack time based on the Hive Systems table, with matching colors and a severity scale

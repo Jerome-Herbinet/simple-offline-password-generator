@@ -52,7 +52,6 @@ const TRANSLATIONS = [
         'copy' => 'Copy',
         'copied' => 'Copied!',
         'copy_manual' => 'Select and press Ctrl+C (or Cmd+C on macOS).',
-        'another' => 'Generate another',
         'strength_label' => 'Estimated crack time (Hive Systems): %s',
         'strength_source' => 'Source: Hive Systems - 12× RTX 5090, bcrypt cost 10',
         'scale_label' => 'Severity scale:',
@@ -94,7 +93,6 @@ const TRANSLATIONS = [
         'copy' => 'Copier',
         'copied' => 'Copié !',
         'copy_manual' => 'Sélectionnez et faites Ctrl+C (ou Cmd+C sur macOS).',
-        'another' => 'Générer un autre',
         'strength_label' => 'Temps de piratage estimé (Hive Systems) : %s',
         'strength_source' => 'Source : Hive Systems - 12× RTX 5090, bcrypt (10)',
         'scale_label' => 'Échelle de gravité :',
@@ -136,7 +134,6 @@ const TRANSLATIONS = [
         'copy' => 'Copia',
         'copied' => 'Copiato!',
         'copy_manual' => 'Seleziona e premi Ctrl+C (o Cmd+C su macOS).',
-        'another' => 'Genera un\'altra',
         'strength_label' => 'Tempo di attacco stimato (Hive Systems): %s',
         'strength_source' => 'Fonte: Hive Systems - 12× RTX 5090, bcrypt (10)',
         'scale_label' => 'Scala di gravità:',
@@ -178,7 +175,6 @@ const TRANSLATIONS = [
         'copy' => 'Kopieren',
         'copied' => 'Kopiert!',
         'copy_manual' => 'Auswählen und Strg+C drücken (oder Cmd+C auf macOS).',
-        'another' => 'Noch eines generieren',
         'strength_label' => 'Geschätzte Knackzeit (Hive Systems): %s',
         'strength_source' => 'Quelle: Hive Systems - 12× RTX 5090, bcrypt (10)',
         'scale_label' => 'Schweregrad-Skala:',
@@ -220,7 +216,6 @@ const TRANSLATIONS = [
         'copy' => 'Copiar',
         'copied' => '¡Copiado!',
         'copy_manual' => 'Seleccione y pulse Ctrl+C (o Cmd+C en macOS).',
-        'another' => 'Generar otra',
         'strength_label' => 'Tiempo de descifrado estimado (Hive Systems): %s',
         'strength_source' => 'Fuente: Hive Systems - 12× RTX 5090, bcrypt (10)',
         'scale_label' => 'Escala de gravedad:',
@@ -262,7 +257,6 @@ const TRANSLATIONS = [
         'copy' => 'Copiar',
         'copied' => 'Copiado!',
         'copy_manual' => 'Selecione e pressione Ctrl+C (ou Cmd+C no macOS).',
-        'another' => 'Gerar outra',
         'strength_label' => 'Tempo estimado de quebra (Hive Systems): %s',
         'strength_source' => 'Fonte: Hive Systems - 12× RTX 5090, bcrypt (10)',
         'scale_label' => 'Escala de gravidade:',
@@ -466,7 +460,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($t['title']) ?></title>
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="style.css?v=5">
     <script>
         // Applique le thème sauvegardé avant le rendu pour éviter un flash.
         // Thème sombre par défaut.
@@ -560,15 +554,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <span class="scale-item green <?= $category === 'green' ? 'active' : '' ?>">▶ <?= htmlspecialchars($t['scale_green']) ?></span>
                 </div>
             </div>
-
-            <form method="POST" class="another-form">
-                <input type="hidden" name="length" value="<?= htmlspecialchars((string)$length) ?>">
-                <input type="hidden" name="special" value="<?= htmlspecialchars($special) ?>">
-                <input type="hidden" name="lower" value="<?= $useLower ? '1' : '' ?>">
-                <input type="hidden" name="upper" value="<?= $useUpper ? '1' : '' ?>">
-                <input type="hidden" name="digits" value="<?= $useDigits ? '1' : '' ?>">
-                <button type="submit" class="btn-secondary"><?= htmlspecialchars($t['another']) ?></button>
-            </form>
         </section>
         <?php endif; ?>
 
