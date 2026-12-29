@@ -26,6 +26,12 @@ with a modern, friendly UI instead of the terminal.
 - Cryptographically secure randomness (`random_int`)
 - Passwords are generated server-side and never stored (no database, no logs of generated passwords)
 
+## Screenshots
+
+| Screenshot 1 | Screenshot 2 |
+| --- | --- |
+| <img width="605" height="651" alt="2026-12-28_22-25" src="https://github.com/user-attachments/assets/043b5eb0-bb2e-48c2-be82-976bc2d4682c" /> | <img width="605" height="895" alt="2026-12-29_12-01" src="https://github.com/user-attachments/assets/e9e422f9-54f4-4f79-9c97-61a948bdf5ef" /> |
+
 ## Usage
 
 ```bash
