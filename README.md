@@ -33,13 +33,9 @@ instead of the terminal.
 
 ## Screenshots
 
-| Password generator | Generated password |
+| Screenshot 1 | Screenshot 2 |
 | --- | --- |
-| <img width="652" height="775" alt="FireShot Capture 011 - Générateur de mot de passe et phrase de passe hors ligne - " src="https://github.com/user-attachments/assets/05cdfc50-16a8-4611-bfaa-fb9d89323af0" /> | <img width="652" height="990" alt="FireShot Capture 012 - Générateur de mot de passe et phrase de passe hors ligne - " src="https://github.com/user-attachments/assets/b76eb6c4-86e4-4b62-908e-80566847f800" /> |
-
-| Passphrase generator | Generated passphrase |
-| --- | --- |
-| <img width="652" height="681" alt="FireShot Capture 013 - Générateur de mot de passe et phrase de passe hors ligne - " src="https://github.com/user-attachments/assets/5cad77a6-a508-442a-96ec-21d6330269a2" /> | <img width="652" height="870" alt="FireShot Capture 014 - Générateur de mot de passe et phrase de passe hors ligne - " src="https://github.com/user-attachments/assets/347c6328-c835-4cbf-990d-d54928236705" /> |
+| <img width="605" height="651" alt="2026-12-28_22-25" src="https://github.com/user-attachments/assets/043b5eb0-bb2e-48c2-be82-976bc2d4682c" /> | <img width="605" height="895" alt="2026-12-29_12-01" src="https://github.com/user-attachments/assets/e9e422f9-54f4-4f79-9c97-61a948bdf5ef" /> |
 
 ## Usage
 
@@ -139,7 +135,7 @@ This project was developed with assistance from **Mistral Code**.
 
 ## About
 
-- **Version**: 2.0.0
+- **Version**: 2.0.1
 - **Origin**: web port of [simple-offline-linux-password-generator](https://github.com/Jerome-Herbinet/simple-offline-linux-password-generator) (Bash, GNU/Linux)
 - **License**: [GPL-3.0-or-later](LICENSE) — GNU General Public License v3.0 or later
 - **Development**: with assistance from **Mistral Code**.
