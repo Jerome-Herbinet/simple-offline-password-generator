@@ -13,6 +13,8 @@ const UPPERCASE = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const DIGITS = '0123456789';
 const DEFAULT_SPECIAL = '+/*-=$@!?~#|';
 const DEFAULT_LENGTH = 16;
+const DEFAULT_WORD_COUNT = 6;
+const DEFAULT_SEPARATOR = '-';
 
 // --- Table de temps de piratage (Hive Systems, 12× RTX 5090, bcrypt cost 10) ---
 // Format : longueur|sans_spéciaux_col4|avec_spéciaux_col5
@@ -76,6 +78,11 @@ const TRANSLATIONS = [
         'theme_to_dark' => 'Dark',
         'reset_to' => 'Reset to %s',
         'about_origin' => 'Web port of',
+        'mode_random' => 'Random password',
+        'mode_passphrase' => 'Passphrase',
+        'word_count_label' => 'Number of words',
+        'separator_label' => 'Separator',
+        'entropy_label' => 'Estimated entropy: ~%s bits',
         'lang_label' => 'Language',
     ],
     'fr' => [
@@ -117,6 +124,11 @@ const TRANSLATIONS = [
         'theme_to_dark' => 'Sombre',
         'reset_to' => 'Réinitialiser à %s',
         'about_origin' => 'Port web de',
+        'mode_random' => 'Mot de passe aléatoire',
+        'mode_passphrase' => 'Phrase de passe',
+        'word_count_label' => 'Nombre de mots',
+        'separator_label' => 'Séparateur',
+        'entropy_label' => 'Entropie estimée : ~%s bits',
         'lang_label' => 'Langue',
     ],
     'it' => [
@@ -158,6 +170,11 @@ const TRANSLATIONS = [
         'theme_to_dark' => 'Scuro',
         'reset_to' => 'Reset a %s',
         'about_origin' => 'Porting web di',
+        'mode_random' => 'Password casuale',
+        'mode_passphrase' => 'Frase di password',
+        'word_count_label' => 'Numero di parole',
+        'separator_label' => 'Separatore',
+        'entropy_label' => 'Entropia stimata: ~%s bit',
         'lang_label' => 'Lingua',
     ],
     'de' => [
@@ -199,6 +216,11 @@ const TRANSLATIONS = [
         'theme_to_dark' => 'Dunkel',
         'reset_to' => 'Auf %s zurücksetzen',
         'about_origin' => 'Web-Port von',
+        'mode_random' => 'Zufälliges Passwort',
+        'mode_passphrase' => 'Passphrase',
+        'word_count_label' => 'Anzahl der Wörter',
+        'separator_label' => 'Trennzeichen',
+        'entropy_label' => 'Geschätzte Entropie: ~%s Bits',
         'lang_label' => 'Sprache',
     ],
     'es' => [
@@ -240,6 +262,11 @@ const TRANSLATIONS = [
         'theme_to_dark' => 'Oscuro',
         'reset_to' => 'Restablecer a %s',
         'about_origin' => 'Port web de',
+        'mode_random' => 'Contraseña aleatoria',
+        'mode_passphrase' => 'Frase de contraseña',
+        'word_count_label' => 'Número de palabras',
+        'separator_label' => 'Separador',
+        'entropy_label' => 'Entropía estimada: ~%s bits',
         'lang_label' => 'Idioma',
     ],
     'pt' => [
@@ -281,6 +308,11 @@ const TRANSLATIONS = [
         'theme_to_dark' => 'Escuro',
         'reset_to' => 'Redefinir para %s',
         'about_origin' => 'Port web de',
+        'mode_random' => 'Senha aleatória',
+        'mode_passphrase' => 'Frase de senha',
+        'word_count_label' => 'Número de palavras',
+        'separator_label' => 'Separador',
+        'entropy_label' => 'Entropia estimada: ~%s bits',
         'lang_label' => 'Idioma',
     ],
 ];
@@ -338,6 +370,42 @@ function generatePassword(int $length, string $special, bool $useLower, bool $us
         }
         return $password;
     }
+}
+
+// --- Mode phrase de passe ---
+
+function loadWordlist(string $lang): array
+{
+    $path = __DIR__ . '/words/' . $lang . '.txt';
+    if (!is_readable($path)) {
+        $path = __DIR__ . '/words/en.txt';
+    }
+    $words = [];
+    foreach (file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {
+        $line = trim($line);
+        if ($line === '') {
+            continue;
+        }
+        // Format diceware : "11111 mot" (index + mot) ou simplement "mot"
+        if (preg_match('/^\d{5}\s+(.*)$/', $line, $m)) {
+            $line = trim($m[1]);
+        }
+        $words[] = $line;
+    }
+    return $words;
+}
+
+// Retourne [passphrase, entropie_en_bits, taille_de_la_wordlist]
+function generatePassphrase(int $wordCount, string $separator, string $lang): array
+{
+    $words = loadWordlist($lang);
+    $max = count($words) - 1;
+    $selected = [];
+    for ($i = 0; $i < $wordCount; $i++) {
+        $selected[] = $words[random_int(0, $max)];
+    }
+    $entropyBits = $wordCount * log(count($words), 2);
+    return [implode($separator, $selected), $entropyBits, count($words)];
 }
 
 // --- Temps de piratage ---
@@ -422,21 +490,31 @@ $error = null;
 $password = null;
 $crackTime = null;
 $category = null;
+$entropyBits = null;
 
+$mode = 'random';
 $length = DEFAULT_LENGTH;
 $special = DEFAULT_SPECIAL;
 $useLower = true;
 $useUpper = true;
 $useDigits = true;
+$wordCount = DEFAULT_WORD_COUNT;
+$separator = DEFAULT_SEPARATOR;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $mode = ($_POST['mode'] ?? 'random') === 'passphrase' ? 'passphrase' : 'random';
     $length = filter_input(INPUT_POST, 'length', FILTER_VALIDATE_INT);
     $special = $_POST['special'] ?? DEFAULT_SPECIAL;
     $useLower = isset($_POST['lower']);
     $useUpper = isset($_POST['upper']);
     $useDigits = isset($_POST['digits']);
+    $wordCount = min(20, max(1, (int)($_POST['word_count'] ?? DEFAULT_WORD_COUNT)));
+    $separator = isset($_POST['separator']) ? (string)$_POST['separator'] : DEFAULT_SEPARATOR;
 
-    if ($length === false || $length < 1) {
+    if ($mode === 'passphrase') {
+        [$password, $entropyBits] = generatePassphrase($wordCount, $separator, $lang);
+        $category = $entropyBits >= 60 ? 'green' : ($entropyBits >= 40 ? 'orange' : 'red');
+    } elseif ($length === false || $length < 1) {
         $error = $t['error_length'];
         $length = DEFAULT_LENGTH;
     } elseif (!$useLower && !$useUpper && !$useDigits && $special === '') {
@@ -460,7 +538,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($t['title']) ?></title>
-    <link rel="stylesheet" href="style.css?v=6">
+    <link rel="stylesheet" href="style.css?v=7">
     <script>
         // Applique le thème sauvegardé avant le rendu pour éviter un flash.
         // Thème sombre par défaut.
@@ -499,30 +577,55 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </header>
 
         <form method="POST" class="config-form">
-            <div class="form-group">
-                <label for="length"><?= htmlspecialchars($t['length_label']) ?></label>
-                <div class="input-with-reset">
-                    <input type="number" id="length" name="length" value="<?= htmlspecialchars((string)$length) ?>" min="1" max="128" required>
-                    <button type="button" class="btn-reset" data-target="length" data-default="<?= DEFAULT_LENGTH ?>" hidden><?= htmlspecialchars(sprintf($t['reset_to'], (string) DEFAULT_LENGTH)) ?></button>
-                </div>
-                <small><?= htmlspecialchars($t['length_help']) ?></small>
-            </div>
-
-            <div class="form-group">
-                <label for="special"><?= htmlspecialchars($t['special_label']) ?></label>
-                <div class="input-with-reset">
-                    <input type="text" id="special" name="special" value="<?= htmlspecialchars($special) ?>">
-                    <button type="button" class="btn-reset" data-target="special" data-default="<?= htmlspecialchars(DEFAULT_SPECIAL) ?>" hidden><?= htmlspecialchars(sprintf($t['reset_to'], DEFAULT_SPECIAL)) ?></button>
-                </div>
-                <small><?= htmlspecialchars($t['special_help']) ?></small>
-            </div>
-
-            <fieldset class="charset-fieldset">
-                <legend></legend>
-                <label class="checkbox"><input type="checkbox" name="lower" <?= $useLower ? 'checked' : '' ?>> <?= htmlspecialchars($t['include_lower']) ?></label>
-                <label class="checkbox"><input type="checkbox" name="upper" <?= $useUpper ? 'checked' : '' ?>> <?= htmlspecialchars($t['include_upper']) ?></label>
-                <label class="checkbox"><input type="checkbox" name="digits" <?= $useDigits ? 'checked' : '' ?>> <?= htmlspecialchars($t['include_digits']) ?></label>
+            <fieldset class="mode-switch">
+                <label class="checkbox"><input type="radio" name="mode" value="random" <?= $mode !== 'passphrase' ? 'checked' : '' ?>> <?= htmlspecialchars($t['mode_random']) ?></label>
+                <label class="checkbox"><input type="radio" name="mode" value="passphrase" <?= $mode === 'passphrase' ? 'checked' : '' ?>> <?= htmlspecialchars($t['mode_passphrase']) ?></label>
             </fieldset>
+
+            <div class="mode-section" data-mode="random" <?= $mode === 'passphrase' ? 'hidden' : '' ?>>
+                <div class="form-group">
+                    <label for="length"><?= htmlspecialchars($t['length_label']) ?></label>
+                    <div class="input-with-reset">
+                        <input type="number" id="length" name="length" value="<?= htmlspecialchars((string)$length) ?>" min="1" max="128" required>
+                        <button type="button" class="btn-reset" data-target="length" data-default="<?= DEFAULT_LENGTH ?>" hidden><?= htmlspecialchars(sprintf($t['reset_to'], (string) DEFAULT_LENGTH)) ?></button>
+                    </div>
+                    <small><?= htmlspecialchars($t['length_help']) ?></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="special"><?= htmlspecialchars($t['special_label']) ?></label>
+                    <div class="input-with-reset">
+                        <input type="text" id="special" name="special" value="<?= htmlspecialchars($special) ?>">
+                        <button type="button" class="btn-reset" data-target="special" data-default="<?= htmlspecialchars(DEFAULT_SPECIAL) ?>" hidden><?= htmlspecialchars(sprintf($t['reset_to'], DEFAULT_SPECIAL)) ?></button>
+                    </div>
+                    <small><?= htmlspecialchars($t['special_help']) ?></small>
+                </div>
+
+                <fieldset class="charset-fieldset">
+                    <legend></legend>
+                    <label class="checkbox"><input type="checkbox" name="lower" <?= $useLower ? 'checked' : '' ?>> <?= htmlspecialchars($t['include_lower']) ?></label>
+                    <label class="checkbox"><input type="checkbox" name="upper" <?= $useUpper ? 'checked' : '' ?>> <?= htmlspecialchars($t['include_upper']) ?></label>
+                    <label class="checkbox"><input type="checkbox" name="digits" <?= $useDigits ? 'checked' : '' ?>> <?= htmlspecialchars($t['include_digits']) ?></label>
+                </fieldset>
+            </div>
+
+            <div class="mode-section" data-mode="passphrase" <?= $mode !== 'passphrase' ? 'hidden' : '' ?>>
+                <div class="form-group">
+                    <label for="word_count"><?= htmlspecialchars($t['word_count_label']) ?></label>
+                    <div class="input-with-reset">
+                        <input type="number" id="word_count" name="word_count" value="<?= htmlspecialchars((string)$wordCount) ?>" min="1" max="20" required>
+                        <button type="button" class="btn-reset" data-target="word_count" data-default="<?= DEFAULT_WORD_COUNT ?>" hidden><?= htmlspecialchars(sprintf($t['reset_to'], (string) DEFAULT_WORD_COUNT)) ?></button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="separator"><?= htmlspecialchars($t['separator_label']) ?></label>
+                    <div class="input-with-reset">
+                        <input type="text" id="separator" name="separator" value="<?= htmlspecialchars($separator) ?>">
+                        <button type="button" class="btn-reset" data-target="separator" data-default="<?= htmlspecialchars(DEFAULT_SEPARATOR) ?>" hidden><?= htmlspecialchars(sprintf($t['reset_to'], DEFAULT_SEPARATOR)) ?></button>
+                    </div>
+                </div>
+            </div>
 
             <?php if ($error): ?>
             <div class="error"><?= htmlspecialchars($error) ?></div>
@@ -544,6 +647,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <p class="copy-hint" id="copy-hint"></p>
 
             <div class="strength">
+                <?php if ($mode === 'passphrase'): ?>
+                <p class="strength-label <?= $category ?>">
+                    <?= htmlspecialchars(sprintf($t['entropy_label'], (string) round($entropyBits))) ?>
+                </p>
+                <?php else: ?>
                 <p class="strength-label <?= $category ?>">
                     <?= htmlspecialchars(sprintf($t['strength_label'], $crackTime)) ?>
                 </p>
@@ -554,6 +662,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <span class="scale-item orange <?= $category === 'orange' ? 'active' : '' ?>">▶ <?= htmlspecialchars($t['scale_orange']) ?></span>
                     <span class="scale-item green <?= $category === 'green' ? 'active' : '' ?>">▶ <?= htmlspecialchars($t['scale_green']) ?></span>
                 </div>
+                <?php endif; ?>
             </div>
         </section>
         <?php endif; ?>
@@ -570,6 +679,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </footer>
     </div>
 
-    <script src="script.js?v=3"></script>
+    <script src="script.js?v=4"></script>
 </body>
 </html>
