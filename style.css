@@ -119,6 +119,35 @@ h1 {
     border-color: var(--accent);
 }
 
+/* Bandeau de contexte (local / HTTPS / HTTP), discret mais visible. */
+.context-notice {
+    margin-top: 10px;
+    font-size: 0.78rem;
+    padding: 4px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid;
+    display: inline-block;
+}
+
+.context-notice:empty {
+    display: none;
+}
+
+.context-notice.local {
+    color: var(--color-green);
+    border-color: var(--color-green);
+}
+
+.context-notice.https {
+    color: var(--color-orange);
+    border-color: var(--color-orange);
+}
+
+.context-notice.http {
+    color: var(--color-red);
+    border-color: var(--color-red);
+}
+
 .header-controls {
     margin-top: 12px;
     display: flex;
