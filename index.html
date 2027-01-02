@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline password &amp; passphrase generator</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        // Applique le thème sauvegardé avant le rendu pour éviter un flash.
+        // Thème sombre par défaut.
+        (function () {
+            var theme = 'dark';
+            try {
+                theme = localStorage.getItem('pwgen:theme') || 'dark';
+            } catch (e) {}
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+</head>
+<body class="i18n-pending">
+    <div class="container">
+        <header>
+            <h1 data-i18n="title">Offline password &amp; passphrase generator</h1>
+            <p class="subtitle" data-i18n="subtitle">Simple, fast, and based on the KISS principle.</p>
+            <p class="oss-badge"><a href="https://github.com/Jerome-Herbinet/simple-offline-password-generator" data-i18n="oss_badge">Open Source · GPL-3.0-or-later</a></p>
+            <div class="header-controls">
+                <div class="lang-switch">
+                    <label for="lang"><span data-i18n="lang_label">Language</span>:</label>
+                    <select id="lang">
+                        <option value="en">EN</option>
+                        <option value="fr">FR</option>
+                        <option value="it">IT</option>
+                        <option value="de">DE</option>
+                        <option value="es">ES</option>
+                        <option value="pt">PT</option>
+                    </select>
+                </div>
+                <button type="button" class="btn-theme" id="theme-toggle" onclick="toggleTheme()"
+                    title="Light / Dark">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <span class="label-to-light" data-i18n="theme_to_light">Light</span>
+                    <span class="label-to-dark" data-i18n="theme_to_dark">Dark</span>
+                </button>
+            </div>
+        </header>
+
+        <form class="config-form" id="config-form">
+            <fieldset class="mode-switch">
+                <label class="checkbox"><input type="radio" name="mode" value="random" checked> <span data-i18n="mode_random">Random password</span></label>
+                <label class="checkbox"><input type="radio" name="mode" value="passphrase"> <span data-i18n="mode_passphrase">Passphrase</span></label>
+            </fieldset>
+
+            <div class="mode-section" data-mode="random">
+                <div class="form-group">
+                    <label for="length" data-i18n="length_label">Password length</label>
+                    <div class="input-with-reset">
+                        <input type="number" id="length" name="length" value="16" min="1" max="128" required>
+                        <button type="button" class="btn-reset" data-target="length" data-default="16" hidden>Reset to 16</button>
+                    </div>
+                    <small data-i18n="length_help">Default: 16 characters</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="special" data-i18n="special_label">Special characters</label>
+                    <div class="input-with-reset">
+                        <input type="text" id="special" name="special" value="+/*-=$@!?~#|">
+                        <button type="button" class="btn-reset" data-target="special" data-default="+/*-=$@!?~#|" hidden>Reset to +/*-=$@!?~#|</button>
+                    </div>
+                    <small data-i18n="special_help">Default: +/*-=$@!?~#|</small>
+                </div>
+
+                <fieldset class="charset-fieldset">
+                    <legend></legend>
+                    <label class="checkbox"><input type="checkbox" name="lower" checked> <span data-i18n="include_lower">Lowercase (a-z)</span></label>
+                    <label class="checkbox"><input type="checkbox" name="upper" checked> <span data-i18n="include_upper">Uppercase (A-Z)</span></label>
+                    <label class="checkbox"><input type="checkbox" name="digits" checked> <span data-i18n="include_digits">Digits (0-9)</span></label>
+                </fieldset>
+            </div>
+
+            <div class="mode-section" data-mode="passphrase" hidden>
+                <div class="form-group">
+                    <label for="word_count" data-i18n="word_count_label">Number of words</label>
+                    <div class="input-with-reset">
+                        <input type="number" id="word_count" name="word_count" value="6" min="1" max="20" required>
+                        <button type="button" class="btn-reset" data-target="word_count" data-default="6" hidden>Reset to 6</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="separator" data-i18n="separator_label">Separator</label>
+                    <div class="input-with-reset">
+                        <input type="text" id="separator" name="separator" value="-">
+                        <button type="button" class="btn-reset" data-target="separator" data-default="-" hidden>Reset to -</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="error" id="error" hidden></div>
+
+            <button type="submit" class="btn-primary" data-i18n="generate">Generate password</button>
+        </form>
+
+        <section class="result" id="result" hidden>
+            <h2 data-i18n="generated">Password generated:</h2>
+            <div class="password-display">
+                <code id="password"></code>
+                <button type="button" class="btn-copy" id="copy-btn" onclick="copyPassword()"><span data-i18n="copy">Copy</span></button>
+            </div>
+            <p class="copy-hint" id="copy-hint"></p>
+
+            <div class="strength" id="strength-random">
+                <p class="strength-label" id="strength-label"></p>
+                <p class="strength-source" data-i18n="strength_source">Source: Hive Systems - 12× RTX 5090, bcrypt cost 10</p>
+                <div class="scale">
+                    <span class="scale-item instant" data-scale="instant">▶ <span data-i18n="scale_instant">Instant</span></span>
+                    <span class="scale-item red" data-scale="red">▶ <span data-i18n="scale_red">&lt; 2 years</span></span>
+                    <span class="scale-item orange" data-scale="orange">▶ <span data-i18n="scale_orange">2 years to &lt; 5 billion years</span></span>
+                    <span class="scale-item green" data-scale="green">▶ <span data-i18n="scale_green">≥ 5 billion years</span></span>
+                </div>
+            </div>
+            <div class="strength" id="strength-passphrase" hidden>
+                <p class="strength-label" id="entropy-label"></p>
+            </div>
+        </section>
+
+        <footer>
+            <p data-i18n="footer">No passwords stored · Preferences kept in your browser</p>
+            <p class="about">
+                <a href="https://github.com/Jerome-Herbinet/simple-offline-password-generator">GitHub</a>
+                · v1.1.0
+                · <span data-i18n="about_origin">Web port of</span>
+                <a href="https://github.com/Jerome-Herbinet/simple-offline-linux-password-generator">simple-offline-linux-password-generator</a>
+                · GPL-3.0-or-later
+            </p>
+        </footer>
+    </div>
+
+    <script src="words.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
