@@ -40,7 +40,7 @@ const TIME_TABLE = [
 // --- Traductions ---
 const TRANSLATIONS = [
     'en' => [
-        'title' => 'Offline password generator',
+        'title' => 'Offline password & passphrase generator',
         'subtitle' => 'Simple, fast, and based on the KISS principle.',
         'length_label' => 'Password length',
         'length_help' => 'Default: 16 characters',
@@ -86,7 +86,7 @@ const TRANSLATIONS = [
         'lang_label' => 'Language',
     ],
     'fr' => [
-        'title' => 'Générateur de mot de passe hors ligne',
+        'title' => 'Générateur de mot de passe et phrase de passe hors ligne',
         'subtitle' => 'Simple, rapide, et basé sur le principe KISS.',
         'length_label' => 'Longueur du mot de passe',
         'length_help' => 'Défaut : 16 caractères',
@@ -132,7 +132,7 @@ const TRANSLATIONS = [
         'lang_label' => 'Langue',
     ],
     'it' => [
-        'title' => 'Generatore di password offline',
+        'title' => 'Generatore di password e frasi di password offline',
         'subtitle' => 'Semplice, veloce, e basato sul principio KISS.',
         'length_label' => 'Lunghezza della password',
         'length_help' => 'Predefinita: 16 caratteri',
@@ -178,7 +178,7 @@ const TRANSLATIONS = [
         'lang_label' => 'Lingua',
     ],
     'de' => [
-        'title' => 'Offline-Passwortgenerator',
+        'title' => 'Offline-Passwort- und Passphrase-Generator',
         'subtitle' => 'Einfach, schnell, und basiert auf dem KISS-Prinzip.',
         'length_label' => 'Passwortlänge',
         'length_help' => 'Standard: 16 Zeichen',
@@ -224,7 +224,7 @@ const TRANSLATIONS = [
         'lang_label' => 'Sprache',
     ],
     'es' => [
-        'title' => 'Generador de contraseñas sin conexión',
+        'title' => 'Generador de contraseñas y frases de contraseña sin conexión',
         'subtitle' => 'Simple, rápido, y basado en el principio KISS.',
         'length_label' => 'Longitud de la contraseña',
         'length_help' => 'Predeterminada: 16 caracteres',
@@ -270,7 +270,7 @@ const TRANSLATIONS = [
         'lang_label' => 'Idioma',
     ],
     'pt' => [
-        'title' => 'Gerador de senhas offline',
+        'title' => 'Gerador de senhas e frases de senha offline',
         'subtitle' => 'Simples, rápido, e baseado no princípio KISS.',
         'length_label' => 'Comprimento da senha',
         'length_help' => 'Padrão: 16 caracteres',
@@ -671,7 +671,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <p><?= htmlspecialchars($t['footer']) ?></p>
             <p class="about">
                 <a href="https://github.com/Jerome-Herbinet/simple-offline-php-password-generator">GitHub</a>
-                · v1.0.0
+                · v1.1.0
                 · <?= htmlspecialchars($t['about_origin']) ?>
                 <a href="https://github.com/Jerome-Herbinet/simple-linux-offline-password-generator">simple-linux-offline-password-generator</a>
                 · GPL-3.0-or-later
