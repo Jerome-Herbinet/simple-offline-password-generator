@@ -1,6 +1,6 @@
-# Simple PHP offline password generator
+# Simple PHP offline password & passphrase generator
 
-Offline password generator for the web, written in PHP.
+Offline password and passphrase generator for the web, written in PHP.
 Simple, fast, and based on the KISS principle.
 
 A web port of [simple-linux-offline-password-generator](https://github.com/Jerome-Herbinet/simple-linux-offline-password-generator),
@@ -106,7 +106,7 @@ CC-BY wordlists require attribution, provided here. CC0 is public domain.
 
 ## About
 
-- **Version**: 1.0.0
+- **Version**: 1.1.0
 - **Origin**: web port of [simple-linux-offline-password-generator](https://github.com/Jerome-Herbinet/simple-linux-offline-password-generator) (Bash, GNU/Linux)
 - **License**: [GPL-3.0-or-later](LICENSE) — GNU General Public License v3.0 or later
 - **Development**: with assistance from **Mistral Code**.
