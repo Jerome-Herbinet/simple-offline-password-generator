@@ -135,7 +135,7 @@ This project was developed with assistance from **Mistral Code**.
 
 ## About
 
-- **Version**: 2.0.1
+- **Version**: 2.0.2
 - **Origin**: web port of [simple-offline-linux-password-generator](https://github.com/Jerome-Herbinet/simple-offline-linux-password-generator) (Bash, GNU/Linux)
 - **License**: [GPL-3.0-or-later](LICENSE) — GNU General Public License v3.0 or later
 - **Development**: with assistance from **Mistral Code**.
