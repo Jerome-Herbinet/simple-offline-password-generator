@@ -33,9 +33,9 @@ instead of the terminal.
 
 ## Screenshots
 
-| Screenshot 1 | Screenshot 2 |
+| Local setup | Online setup (https) |
 | --- | --- |
-| <img width="605" height="651" alt="2026-12-28_22-25" src="https://github.com/user-attachments/assets/043b5eb0-bb2e-48c2-be82-976bc2d4682c" /> | <img width="605" height="895" alt="2026-12-29_12-01" src="https://github.com/user-attachments/assets/e9e422f9-54f4-4f79-9c97-61a948bdf5ef" /> |
+| <img width="605" height="736" alt="2027-01-02_15-27" src="https://github.com/user-attachments/assets/160a133b-ea6e-43de-9302-618b9f660e76" /> | <img width="605" height="759" alt="2027-01-02_15-26" src="https://github.com/user-attachments/assets/00f4ce25-77fc-4d68-af0b-3a7551706465" /> |
 
 ## Usage
 
