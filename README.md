@@ -20,6 +20,8 @@ with a modern, friendly UI instead of the terminal.
   are never stored.
 - Sober, colorful status messages
 - Generate another password anytime by clicking Generate again — settings are reused
+- Passphrase mode: generate memorable word-based passphrases from wordlists
+  built into the project (fully offline), one per interface language
 - Multilingual interface (en, fr, it, de, es, pt) with automatic browser detection
 - Diversity guarantee for enabled character classes
 - Estimated crack time based on the Hive Systems table, with matching colors and a severity scale
@@ -82,6 +84,25 @@ Clipboard API, with a fallback to `document.execCommand('copy')` for older brows
 
 - PHP 8.0 or later
 - A web server (or `php -S` for local development)
+
+## Passphrase mode
+
+The passphrase mode generates a sequence of words joined by a configurable
+separator (default `-`), drawn at random with a CSPRNG from wordlists built
+into the project — no network access. The wordlist follows the interface
+language. The strength indicator shows the estimated entropy in bits.
+
+Wordlist sources and licenses (from the
+[ulif/diceware](https://github.com/ulif/diceware) project):
+
+- **en**: EFF Large Wordlist — CC-BY-3.0 (Electronic Frontier Foundation)
+- **fr**: CC0-1.0 (Tango)
+- **de**: CC-BY-3.0 (Uli Fouquet)
+- **es**: CC-BY-4.0 (victordargallo)
+- **it**: CC-BY-4.0 (victordargallo)
+- **pt**: pt-br list — CC-BY-3.0 (drebs)
+
+CC-BY wordlists require attribution, provided here. CC0 is public domain.
 
 ## About
 

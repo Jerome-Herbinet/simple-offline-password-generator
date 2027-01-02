@@ -37,17 +37,27 @@ function savePreferences() {
     var form = document.querySelector('.config-form');
     if (!form) return;
     var fields = form.elements;
+    var modeInput = form.querySelector('input[name="mode"]:checked');
+    storageSet('mode', modeInput ? modeInput.value : 'random');
     storageSet('length', fields.namedItem('length').value);
     storageSet('special', fields.namedItem('special').value);
     storageSet('lower', fields.namedItem('lower').checked ? '1' : '0');
     storageSet('upper', fields.namedItem('upper').checked ? '1' : '0');
     storageSet('digits', fields.namedItem('digits').checked ? '1' : '0');
+    storageSet('word_count', fields.namedItem('word_count').value);
+    storageSet('separator', fields.namedItem('separator').value);
 }
 
 function loadPreferences() {
     var form = document.querySelector('.config-form');
     if (!form) return;
     var fields = form.elements;
+
+    var mode = storageGet('mode');
+    if (mode === 'random' || mode === 'passphrase') {
+        var modeRadio = form.querySelector('input[name="mode"][value="' + mode + '"]');
+        if (modeRadio) modeRadio.checked = true;
+    }
 
     var length = storageGet('length');
     if (length !== null && /^\d+$/.test(length)) {
@@ -65,6 +75,16 @@ function loadPreferences() {
             fields.namedItem(name).checked = value === '1';
         }
     });
+
+    var wordCount = storageGet('word_count');
+    if (wordCount !== null && /^\d+$/.test(wordCount)) {
+        fields.namedItem('word_count').value = wordCount;
+    }
+
+    var separator = storageGet('separator');
+    if (separator !== null) {
+        fields.namedItem('separator').value = separator;
+    }
 }
 
 // --- Reset aux valeurs par défaut ---
@@ -92,10 +112,23 @@ function initResetButtons() {
     });
 }
 
+// --- Bascule du mode (mot de passe aléatoire / phrase de passe) ---
+
+function updateModeVisibility() {
+    var form = document.querySelector('.config-form');
+    if (!form) return;
+    var modeInput = form.querySelector('input[name="mode"]:checked');
+    var mode = modeInput ? modeInput.value : 'random';
+    document.querySelectorAll('.mode-section').forEach(function (section) {
+        section.hidden = section.dataset.mode !== mode;
+    });
+}
+
 document.addEventListener('DOMContentLoaded', function () {
     loadPreferences();
     initResetButtons();
     updateResetButtons();
+    updateModeVisibility();
 
     var form = document.querySelector('.config-form');
     if (form) {
@@ -106,6 +139,7 @@ document.addEventListener('DOMContentLoaded', function () {
         form.addEventListener('change', function () {
             savePreferences();
             updateResetButtons();
+            updateModeVisibility();
         });
         form.addEventListener('submit', savePreferences);
     }

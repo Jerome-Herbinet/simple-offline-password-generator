@@ -255,6 +255,23 @@ h1 {
     gap: 12px;
 }
 
+.mode-switch {
+    border: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.mode-section {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.mode-section[hidden] {
+    display: none;
+}
+
 .checkbox {
     display: flex;
     align-items: center;
